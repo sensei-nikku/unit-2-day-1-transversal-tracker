@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2, Day 1 — Transversals &amp; Angle Relationships Checker</title>
+<style>
+  :root {
+    --blue: #2E75B6;
+    --dark-blue: #1A3A5C;
+    --green: #2E7D32;
+    --red: #C62828;
+    --light-gray: #F5F5F5;
+    --border: #DDD;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--light-gray);
+    color: #333;
+    line-height: 1.5;
+    padding: 12px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    background: var(--dark-blue);
+    color: white;
+    padding: 14px 18px;
+    font-size: 1.2rem;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+  }
+
+  .subtitle {
+    background: var(--blue);
+    color: white;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    text-align: center;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 16px;
+  }
+
+  .section-header {
+    background: var(--blue);
+    color: white;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 6px;
+    margin: 20px 0 10px;
+  }
+
+  .problem-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .problem-number {
+    display: inline-block;
+    background: var(--dark-blue);
+    color: white;
+    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    margin-right: 8px;
+  }
+
+  .problem-text {
+    font-size: 0.95rem;
+    margin: 8px 0;
+  }
+
+  .diagram {
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .diagram svg {
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+
+  .input-row label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 80px;
+  }
+
+  input[type="text"], select {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 160px;
+  }
+
+  select { width: 200px; cursor: pointer; }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+
+  .check-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .check-btn:hover { background: var(--dark-blue); }
+
+  .feedback {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .feedback.correct {
+    background: #E8F5E9;
+    color: var(--green);
+    border: 1px solid var(--green);
+    display: block;
+  }
+
+  .feedback.incorrect {
+    background: #FFEBEE;
+    color: var(--red);
+    border: 1px solid var(--red);
+    display: block;
+  }
+
+  .feedback.hint {
+    background: #FFF8E1;
+    color: #F57F17;
+    border: 1px solid #F57F17;
+    display: block;
+  }
+
+  .score-bar {
+    background: white;
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 20px;
+    position: sticky;
+    bottom: 8px;
+  }
+
+  .score-bar span { color: var(--blue); }
+
+  .note {
+    font-size: 0.82rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 500px) {
+    .input-row { flex-direction: column; align-items: flex-start; }
+    input[type="text"], select { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Unit 2, Day 1 — Transversals &amp; Angle Relationships</h1>
+<div class="subtitle">Checker &bull; Type your answer, then check. Work in your folder first.</div>
+
+<!-- ========== SECTION A: IDENTIFICATION ========== -->
+<div class="section-header">Part A: Name the Angle Pair Type</div>
+<p class="note" style="margin:8px 0;">Use the standard 8-angle diagram from your handout. Lines ℓ ∥ m, cut by transversal t.</p>
+
+<!-- Diagram for Part A -->
+<div class="diagram">
+<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+  <!-- parallel lines -->
+  <line x1="20" y1="70" x2="300" y2="70" stroke="#333" stroke-width="2"/>
+  <line x1="20" y1="150" x2="300" y2="150" stroke="#333" stroke-width="2"/>
+  <!-- transversal (lower-left to upper-right) -->
+  <line x1="100" y1="210" x2="220" y2="10" stroke="#333" stroke-width="2"/>
+  <!-- labels -->
+  <text x="302" y="68" font-size="13" fill="#333" font-style="italic">ℓ</text>
+  <text x="302" y="148" font-size="13" fill="#333" font-style="italic">m</text>
+  <text x="222" y="15" font-size="13" fill="#333" font-style="italic">t</text>
+  <!-- >> parallel tick marks -->
+  <polyline points="56,64 62,70 56,76" fill="none" stroke="#333" stroke-width="1.5"/>
+  <polyline points="64,64 70,70 64,76" fill="none" stroke="#333" stroke-width="1.5"/>
+  <polyline points="56,144 62,150 56,156" fill="none" stroke="#333" stroke-width="1.5"/>
+  <polyline points="64,144 70,150 64,156" fill="none" stroke="#333" stroke-width="1.5"/>
+  <!-- top intersection at ~(184, 70): 2=UL 1=UR 3=LL 4=LR -->
+  <text x="158" y="55" font-size="14" font-weight="bold" fill="#2E75B6">2</text>
+  <text x="192" y="55" font-size="14" font-weight="bold" fill="#2E75B6">1</text>
+  <text x="158" y="90" font-size="14" font-weight="bold" fill="#2E75B6">3</text>
+  <text x="192" y="90" font-size="14" font-weight="bold" fill="#2E75B6">4</text>
+  <!-- bottom intersection at ~(136, 150): 6=UL 5=UR 7=LL 8=LR -->
+  <text x="108" y="138" font-size="14" font-weight="bold" fill="#2E75B6">6</text>
+  <text x="144" y="138" font-size="14" font-weight="bold" fill="#2E75B6">5</text>
+  <text x="108" y="170" font-size="14" font-weight="bold" fill="#2E75B6">7</text>
+  <text x="144" y="170" font-size="14" font-weight="bold" fill="#2E75B6">8</text>
+</svg>
+</div>
+
+<!-- Problem 1 -->
+<div class="problem-card">
+  <span class="problem-number">1</span><strong>∠2 and ∠6</strong>
+  <div class="input-row">
+    <label>Type:</label>
+    <select id="p1">
+      <option value="">— choose —</option>
+      <option value="corresponding">Corresponding</option>
+      <option value="alternate interior">Alternate Interior</option>
+      <option value="alternate exterior">Alternate Exterior</option>
+      <option value="same-side interior">Same-Side Interior</option>
+    </select>
+    <button class="check-btn" onclick="checkSelect('p1','corresponding',1)">Check</button>
+  </div>
+  <div class="feedback" id="fb1"></div>
+</div>
+
+<!-- Problem 2 -->
+<div class="problem-card">
+  <span class="problem-number">2</span><strong>∠4 and ∠6</strong>
+  <div class="input-row">
+    <label>Type:</label>
+    <select id="p2">
+      <option value="">— choose —</option>
+      <option value="corresponding">Corresponding</option>
+      <option value="alternate interior">Alternate Interior</option>
+      <option value="alternate exterior">Alternate Exterior</option>
+      <option value="same-side interior">Same-Side Interior</option>
+    </select>
+    <button class="check-btn" onclick="checkSelect('p2','alternate interior',2)">Check</button>
+  </div>
+  <div class="feedback" id="fb2"></div>
+</div>
+
+<!-- Problem 3 -->
+<div class="problem-card">
+  <span class="problem-number">3</span><strong>∠3 and ∠6</strong>
+  <div class="input-row">
+    <label>Type:</label>
+    <select id="p3">
+      <option value="">— choose —</option>
+      <option value="corresponding">Corresponding</option>
+      <option value="alternate interior">Alternate Interior</option>
+      <option value="alternate exterior">Alternate Exterior</option>
+      <option value="same-side interior">Same-Side Interior</option>
+    </select>
+    <button class="check-btn" onclick="checkSelect('p3','same-side interior',3)">Check</button>
+  </div>
+  <div class="feedback" id="fb3"></div>
+</div>
+
+<!-- Problem 4 -->
+<div class="problem-card">
+  <span class="problem-number">4</span><strong>∠1 and ∠7</strong>
+  <div class="input-row">
+    <label>Type:</label>
+    <select id="p4">
+      <option value="">— choose —</option>
+      <option value="corresponding">Corresponding</option>
+      <option value="alternate interior">Alternate Interior</option>
+      <option value="alternate exterior">Alternate Exterior</option>
+      <option value="same-side interior">Same-Side Interior</option>
+    </select>
+    <button class="check-btn" onclick="checkSelect('p4','alternate exterior',4)">Check</button>
+  </div>
+  <div class="feedback" id="fb4"></div>
+</div>
+
+<!-- ========== SECTION B: SOLVE FOR x ========== -->
+<div class="section-header">Part B: Find x</div>
+<p class="note" style="margin:8px 0;">Lines ℓ ∥ m in every problem. Identify the pair type first, then solve.</p>
+
+<!-- Problem 5 -->
+<div class="problem-card">
+  <span class="problem-number">5</span><strong>Corresponding angles:</strong> (4x + 7)° and (5x − 12)°
+  <div class="problem-text">These corresponding angles are <em>congruent</em>. Set them equal and solve.</div>
+  <div class="input-row">
+    <label>x =</label>
+    <input type="text" id="p5" placeholder="e.g. 19">
+    <button class="check-btn" onclick="checkNum('p5',19,5)">Check</button>
+  </div>
+  <div class="feedback" id="fb5"></div>
+  <p class="note">Angle measure: 83°</p>
+</div>
+
+<!-- Problem 6 -->
+<div class="problem-card">
+  <span class="problem-number">6</span><strong>Same-side interior angles:</strong> (2x + 40)° and (4x + 20)°
+  <div class="problem-text">Same-side interior angles are <em>supplementary</em>. Set their sum equal to 180.</div>
+  <div class="input-row">
+    <label>x =</label>
+    <input type="text" id="p6" placeholder="e.g. 20">
+    <button class="check-btn" onclick="checkNum('p6',20,6)">Check</button>
+  </div>
+  <div class="feedback" id="fb6"></div>
+  <p class="note">Angle measures: 80° and 100°</p>
+</div>
+
+<!-- Problem 7 -->
+<div class="problem-card">
+  <span class="problem-number">7</span><strong>Alternate exterior angles:</strong> (9x − 3)° and (7x + 11)°
+  <div class="problem-text">Alternate exterior angles are <em>congruent</em>. Set them equal and solve.</div>
+  <div class="input-row">
+    <label>x =</label>
+    <input type="text" id="p7" placeholder="e.g. 7">
+    <button class="check-btn" onclick="checkNum('p7',7,7)">Check</button>
+  </div>
+  <div class="feedback" id="fb7"></div>
+  <p class="note">Angle measure: 60°</p>
+</div>
+
+<!-- Problem 8 -->
+<div class="problem-card">
+  <span class="problem-number">8</span><strong>Alternate interior angles:</strong> (3x + 25)° and (5x − 7)°
+  <div class="problem-text">Alternate interior angles are <em>congruent</em>. Set them equal and solve.</div>
+  <div class="input-row">
+    <label>x =</label>
+    <input type="text" id="p8" placeholder="e.g. 16">
+    <button class="check-btn" onclick="checkNum('p8',16,8)">Check</button>
+  </div>
+  <div class="feedback" id="fb8"></div>
+  <p class="note">Angle measure: 73°</p>
+</div>
+
+<!-- ========== SECTION C: FIND ALL 8 ANGLES ========== -->
+<div class="section-header">Part C: Find All 8 Angles</div>
+<p class="note" style="margin:8px 0;">Given one angle measure, find all eight. Type each measure (number only, no degree symbol).</p>
+
+<!-- Problem 9 -->
+<div class="problem-card">
+  <span class="problem-number">9</span><strong>Given: ∠1 = 75°</strong>. Find all eight angles.
+  <div class="input-row">
+    <label>∠1 =</label><input type="text" id="p9a" value="75" style="width:70px;background:#E8F5E9" readonly>
+    <label>∠2 =</label><input type="text" id="p9b" placeholder="?" style="width:70px">
+    <label>∠3 =</label><input type="text" id="p9c" placeholder="?" style="width:70px">
+    <label>∠4 =</label><input type="text" id="p9d" placeholder="?" style="width:70px">
+  </div>
+  <div class="input-row">
+    <label>∠5 =</label><input type="text" id="p9e" placeholder="?" style="width:70px">
+    <label>∠6 =</label><input type="text" id="p9f" placeholder="?" style="width:70px">
+    <label>∠7 =</label><input type="text" id="p9g" placeholder="?" style="width:70px">
+    <label>∠8 =</label><input type="text" id="p9h" placeholder="?" style="width:70px">
+  </div>
+  <button class="check-btn" onclick="checkAllAngles(9,75)" style="margin-top:6px">Check All</button>
+  <div class="feedback" id="fb9"></div>
+</div>
+
+<!-- Problem 10 -->
+<div class="problem-card">
+  <span class="problem-number">10</span><strong>Given: ∠3 = 48°</strong>. Find all eight angles.
+  <p class="note">Careful — ∠3 is given this time, not ∠1. Think about which angles are congruent to ∠3 and which are supplementary.</p>
+  <div class="input-row">
+    <label>∠1 =</label><input type="text" id="p10a" placeholder="?" style="width:70px">
+    <label>∠2 =</label><input type="text" id="p10b" placeholder="?" style="width:70px">
+    <label>∠3 =</label><input type="text" id="p10c" value="48" style="width:70px;background:#E8F5E9" readonly>
+    <label>∠4 =</label><input type="text" id="p10d" placeholder="?" style="width:70px">
+  </div>
+  <div class="input-row">
+    <label>∠5 =</label><input type="text" id="p10e" placeholder="?" style="width:70px">
+    <label>∠6 =</label><input type="text" id="p10f" placeholder="?" style="width:70px">
+    <label>∠7 =</label><input type="text" id="p10g" placeholder="?" style="width:70px">
+    <label>∠8 =</label><input type="text" id="p10h" placeholder="?" style="width:70px">
+  </div>
+  <button class="check-btn" onclick="checkAllAngles(10,48)" style="margin-top:6px">Check All</button>
+  <div class="feedback" id="fb10"></div>
+</div>
+
+<!-- Score Bar -->
+<div class="score-bar">
+  Score: <span id="score">0</span> / <span>10</span>
+</div>
+
+<script>
+  const solved = {};
+  let score = 0;
+
+  function updateScore() {
+    document.getElementById('score').textContent = score;
+  }
+
+  function setFeedback(id, cls, msg) {
+    const el = document.getElementById(id);
+    el.className = 'feedback ' + cls;
+    el.textContent = msg;
+  }
+
+  function checkSelect(inputId, answer, probNum) {
+    if (solved[probNum]) return;
+    const val = document.getElementById(inputId).value;
+    if (!val) {
+      setFeedback('fb' + probNum, 'hint', 'Please select an answer.');
+      return;
+    }
+    if (val === answer) {
+      setFeedback('fb' + probNum, 'correct', '✓ Correct! ' + answer.charAt(0).toUpperCase() + answer.slice(1) + '.');
+      solved[probNum] = true;
+      score++;
+      updateScore();
+    } else {
+      // Give a hint based on the pair
+      let hint = 'Not quite. ';
+      if (answer === 'corresponding') hint += 'These are in the same position at each intersection.';
+      else if (answer === 'alternate interior') hint += 'Both angles are between the parallel lines, on opposite sides of t.';
+      else if (answer === 'alternate exterior') hint += 'Both angles are outside the parallel lines, on opposite sides of t.';
+      else if (answer === 'same-side interior') hint += 'Both angles are between the parallel lines, on the same side of t.';
+      setFeedback('fb' + probNum, 'incorrect', hint);
+    }
+  }
+
+  function checkNum(inputId, answer, probNum) {
+    if (solved[probNum]) return;
+    const raw = document.getElementById(inputId).value.trim().replace('°','');
+    const val = parseFloat(raw);
+    if (isNaN(val)) {
+      setFeedback('fb' + probNum, 'hint', 'Type a number.');
+      return;
+    }
+    if (Math.abs(val - answer) < 0.01) {
+      setFeedback('fb' + probNum, 'correct', '✓ Correct! x = ' + answer);
+      solved[probNum] = true;
+      score++;
+      updateScore();
+    } else {
+      let hint = 'Not yet. ';
+      // Provide scaffolded hints
+      if (probNum === 5) hint += 'Set 4x + 7 = 5x − 12 and solve for x.';
+      else if (probNum === 6) hint += 'Set (2x + 40) + (4x + 20) = 180 and solve.';
+      else if (probNum === 7) hint += 'Set 9x − 3 = 7x + 11 and solve for x.';
+      else if (probNum === 8) hint += 'Set 3x + 25 = 5x − 7 and solve for x.';
+      setFeedback('fb' + probNum, 'incorrect', hint);
+    }
+  }
+
+  function checkAllAngles(probNum, givenAngle) {
+    if (solved[probNum]) return;
+    const supp = 180 - givenAngle;
+    // For any given angle, with parallel lines:
+    // angles equal to given: the given angle, its vertical, and the corresponding pair of each
+    // angles supplementary: the linear-pair partners
+    // Numbering: 1,3,5,7 are one congruent group; 2,4,6,8 are the other
+    // (when transversal slopes the same way)
+    
+    let expected;
+    if (probNum === 9) {
+      // given ∠1 = 75 → group A(1,3,5,7)=75, group B(2,4,6,8)=105
+      expected = {a:75, b:105, c:75, d:105, e:75, f:105, g:75, h:105};
+    } else {
+      // given ∠3 = 48 → ∠3 is in group A(1,3,5,7)=48, group B(2,4,6,8)=132
+      expected = {a:48, b:132, c:48, d:132, e:48, f:132, g:48, h:132};
+    }
+
+    const ids = ['a','b','c','d','e','f','g','h'];
+    let allCorrect = true;
+    let wrongCount = 0;
+
+    for (const letter of ids) {
+      const el = document.getElementById('p' + probNum + letter);
+      if (el.readOnly) continue;
+      const val = parseFloat(el.value.trim().replace('°',''));
+      if (isNaN(val) || Math.abs(val - expected[letter]) > 0.01) {
+        allCorrect = false;
+        wrongCount++;
+        el.style.borderColor = '#C62828';
+      } else {
+        el.style.borderColor = '#2E7D32';
+      }
+    }
+
+    if (allCorrect) {
+      setFeedback('fb' + probNum, 'correct', '✓ All correct! Only two distinct measures: ' + givenAngle + '° and ' + (180 - givenAngle) + '°.');
+      solved[probNum] = true;
+      score++;
+      updateScore();
+    } else {
+      setFeedback('fb' + probNum, 'incorrect',
+        wrongCount + ' angle(s) wrong. Remember: with parallel lines, there are only TWO distinct angle measures. They are supplementary (' + givenAngle + '° and ' + (180 - givenAngle) + '°).');
+    }
+  }
+</script>
+
+</body>
+</html>
